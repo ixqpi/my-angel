@@ -1,0 +1,404 @@
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Cairo', 'Amiri', sans-serif;
+    background: linear-gradient(135deg, #0a0a2e 0%, #16213e 25%, #1a1a3a 50%, #0f3460 75%, #0a0a2e 100%);
+    color: #fff;
+    overflow-x: hidden;
+    direction: rtl;
+    min-height: 500vh; /* Allow for long scroll */
+}
+
+/* Container */
+.container {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+}
+
+/* 3D Scene */
+.scene {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    perspective: 2000px;
+    perspective-origin: center center;
+    overflow: hidden;
+    z-index: 1;
+}
+
+/* Planet Container */
+.planet-container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) translateZ(0);
+    transform-style: preserve-3d;
+    transition: transform 0.1s ease-out;
+}
+
+/* Heart Planet */
+.heart-planet {
+    position: relative;
+    width: 200px;
+    height: 200px;
+    transform-style: preserve-3d;
+    animation: planetRotate 20s linear infinite;
+}
+
+@keyframes planetRotate {
+    from { transform: rotateY(0deg) rotateX(10deg); }
+    to { transform: rotateY(360deg) rotateX(10deg); }
+}
+
+/* Heart Shape */
+.heart-shape {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+}
+
+.heart-left, .heart-right {
+    position: absolute;
+    width: 100px;
+    height: 160px;
+    background: linear-gradient(45deg, #ff6b9d, #ff8cc8, #ffa8d8);
+    border-radius: 100px 100px 0 0;
+    box-shadow: 
+        0 0 30px rgba(255, 107, 157, 0.6),
+        inset 0 0 20px rgba(255, 255, 255, 0.2);
+    animation: heartbeat 3s ease-in-out infinite;
+}
+
+.heart-left {
+    left: 50px;
+    transform: rotate(-45deg);
+    transform-origin: 0 100%;
+}
+
+.heart-right {
+    left: 0;
+    transform: rotate(45deg);
+    transform-origin: 100% 100%;
+}
+
+.heart-bottom {
+    position: absolute;
+    top: 50px;
+    left: 50px;
+    width: 100px;
+    height: 100px;
+    background: linear-gradient(135deg, #ff6b9d, #ff8cc8);
+    transform: rotate(45deg);
+    box-shadow: 
+        0 0 30px rgba(255, 107, 157, 0.6),
+        inset 0 0 20px rgba(255, 255, 255, 0.2);
+    animation: heartbeat 3s ease-in-out infinite;
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+/* Rings */
+.ring {
+    position: absolute;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    transform-style: preserve-3d;
+}
+
+.ring-1 {
+    width: 300px;
+    height: 300px;
+    top: -50px;
+    left: -50px;
+    animation: ringRotate1 15s linear infinite;
+    transform: rotateX(70deg);
+}
+
+.ring-2 {
+    width: 400px;
+    height: 400px;
+    top: -100px;
+    left: -100px;
+    animation: ringRotate2 20s linear infinite reverse;
+    transform: rotateX(60deg);
+}
+
+.ring-3 {
+    width: 500px;
+    height: 500px;
+    top: -150px;
+    left: -150px;
+    animation: ringRotate3 25s linear infinite;
+    transform: rotateX(80deg);
+}
+
+@keyframes ringRotate1 {
+    from { transform: rotateX(70deg) rotateZ(0deg); }
+    to { transform: rotateX(70deg) rotateZ(360deg); }
+}
+
+@keyframes ringRotate2 {
+    from { transform: rotateX(60deg) rotateZ(0deg); }
+    to { transform: rotateX(60deg) rotateZ(360deg); }
+}
+
+@keyframes ringRotate3 {
+    from { transform: rotateX(80deg) rotateZ(0deg); }
+    to { transform: rotateX(80deg) rotateZ(360deg); }
+}
+
+/* Ring Text */
+.ring-text {
+    position: absolute;
+    top: -30px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 16px;
+    font-weight: 600;
+    white-space: nowrap;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+    animation: textGlow 2s ease-in-out infinite alternate;
+}
+
+@keyframes textGlow {
+    from { text-shadow: 0 0 10px rgba(255, 255, 255, 0.5); }
+    to { text-shadow: 0 0 20px rgba(255, 107, 157, 0.8); }
+}
+
+/* Floating Hearts */
+.floating-hearts {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.floating-heart {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.floating-heart::before {
+    content: '♥';
+    position: absolute;
+    font-size: 20px;
+    color: #ff6b9d;
+    text-shadow: 0 0 10px rgba(255, 107, 157, 0.8);
+    animation: floatUp 3s ease-out forwards;
+}
+
+@keyframes floatUp {
+    0% {
+        opacity: 0;
+        transform: translateY(0) scale(0.5);
+    }
+    10% {
+        opacity: 1;
+    }
+    90% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-200px) scale(1.2);
+    }
+}
+
+/* Content Sections */
+.content {
+    position: relative;
+    z-index: 3;
+    padding-top: 100vh; /* Start after the first viewport */
+}
+
+.text-section {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 80px 40px;
+    opacity: 0;
+    transform: translateY(50px);
+    transition: all 0.8s ease-out;
+}
+
+.text-section.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.text-section.right {
+    justify-content: flex-end;
+    text-align: right;
+}
+
+.text-section.left {
+    justify-content: flex-start;
+    text-align: left;
+}
+
+.text-section.center {
+    justify-content: center;
+    text-align: center;
+}
+
+.text-content {
+    max-width: 600px;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    padding: 40px;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+
+.text-content h2 {
+    font-family: 'Amiri', serif;
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    background: linear-gradient(45deg, #ff6b9d, #ffa8d8, #fff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.text-content p {
+    font-size: 1.2rem;
+    line-height: 1.8;
+    color: rgba(255, 255, 255, 0.9);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.finale .text-content {
+    background: linear-gradient(135deg, rgba(255, 107, 157, 0.2), rgba(255, 140, 200, 0.2));
+    border: 2px solid rgba(255, 107, 157, 0.5);
+    transform: scale(1.1);
+}
+
+.finale-text {
+    font-size: 1.5rem;
+    font-weight: 700;
+    background: linear-gradient(45deg, #ff6b9d, #ffa8d8, #fff, #ff8cc8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: finalGlow 2s ease-in-out infinite alternate;
+}
+
+@keyframes finalGlow {
+    from { filter: brightness(1); }
+    to { filter: brightness(1.3); }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .heart-planet {
+        width: 150px;
+        height: 150px;
+    }
+
+    .heart-left, .heart-right {
+        width: 75px;
+        height: 120px;
+    }
+
+    .heart-bottom {
+        width: 75px;
+        height: 75px;
+        top: 37px;
+        left: 37px;
+    }
+
+    .ring-1 {
+        width: 250px;
+        height: 250px;
+        top: -50px;
+        left: -50px;
+    }
+
+    .ring-2 {
+        width: 320px;
+        height: 320px;
+        top: -85px;
+        left: -85px;
+    }
+
+    .ring-3 {
+        width: 400px;
+        height: 400px;
+        top: -125px;
+        left: -125px;
+    }
+
+    .ring-text {
+        font-size: 14px;
+    }
+
+    .text-section {
+        padding: 40px 20px;
+    }
+
+    .text-content {
+        padding: 30px 20px;
+        max-width: 90%;
+    }
+
+    .text-content h2 {
+        font-size: 2rem;
+    }
+
+    .text-content p {
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .heart-planet {
+        width: 120px;
+        height: 120px;
+    }
+
+    .heart-left, .heart-right {
+        width: 60px;
+        height: 96px;
+    }
+
+    .heart-bottom {
+        width: 60px;
+        height: 60px;
+        top: 30px;
+        left: 30px;
+    }
+
+    .text-content h2 {
+        font-size: 1.8rem;
+    }
+
+    .text-content p {
+        font-size: 0.9rem;
+        line-height: 1.6;
+    }
+}
